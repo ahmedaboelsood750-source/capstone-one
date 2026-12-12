@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection Points Map & Pickup | E-Waste Smart Solutions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">♻️ E-Waste <span>Smart Solutions</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html" class="active">Map & Pickup</a></li>
+        <li><a href="rewards.html">Eco Points</a></li>
+        <li><a href="learn.html">Learn & Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="points-badge">🌱 <span class="user-points">150</span> Eco Points</div>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom: 0.5rem; color: var(--dark-blue);">📍 E-Waste Collection & Repair Centers</h1>
+    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Click a verified partner center in Hurghada to view it on the map and schedule your drop-off or pickup.</p>
+
+    <div class="grid-2">
+      <!-- Interactive Map & Centers List -->
+      <div class="card">
+        <h2>Nearby Trusted Centers</h2>
+        <div class="map-container" style="margin-bottom: 1.2rem;">
+          <iframe id="gmapFrame"
+            width="100%" 
+            height="260" 
+            style="border:0;" 
+            loading="lazy" 
+            src="https://maps.google.com/maps?q=Hurghada,%20Red%20Sea,%20Egypt&t=&z=13&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+        <div id="centersList">
+          <div class="center-item selected" onclick="selectCenter(this, 'Red Sea Green Tech Hub - El Dahar', 'Hurghada El Dahar')">
+            <strong>1. Red Sea Green Tech Hub (Recycling & Batteries)</strong>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">📍 El Dahar Square, Hurghada | 🕒 9:00 AM – 8:00 PM</p>
+          </div>
+          <div class="center-item" onclick="selectCenter(this, 'SmartFix Repair & Reuse Center - Sheraton Rd', 'Sheraton Road Hurghada')">
+            <strong>2. SmartFix Repair & Reuse Center (Phones & Laptops)</strong>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">📍 Sheraton Road, Hurghada | 🕒 10:00 AM – 10:00 PM</p>
+          </div>
+          <div class="center-item" onclick="selectCenter(this, 'WE School Eco Drop-Off Point - El Kawther', 'El Kawther Hurghada')">
+            <strong>3. WE School Community Eco Drop-Off Point</strong>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">📍 El Kawther District, Hurghada | 🕒 8:00 AM – 4:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule Pickup / Drop-Off Form -->
+      <div class="card">
+        <h2>🚚 Schedule Drop-Off / Pickup</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.2rem;">Submit your request to earn <strong>+50 Eco Points</strong> upon confirmation.</p>
+        
+        <form id="pickupForm">
+          <div class="form-group">
+            <label for="selectedCenterInput">Selected Center</label>
+            <input type="text" id="selectedCenterInput" value="Red Sea Green Tech Hub - El Dahar" readonly style="background: #f1f5f9; font-weight: 600;">
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDevice">Device(s) to Hand Over</label>
+            <input type="text" id="pickupDevice" placeholder="e.g., 1 Old Laptop, 2 Mobile Batteries" required>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceMode">Handover Method</label>
+            <select id="serviceMode" required>
+              <option value="Drop-Off at Center">Drop-Off at Selected Center</option>
+              <option value="Home Pickup">Home Pickup Request</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDate">Preferred Date</label>
+            <input type="date" id="pickupDate" required>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" required style="width: auto;">
+              <span>I confirm I have backed up and wiped my personal data.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Request (+50 Points)</button>
+        </form>
+
+        <div id="pickupSuccess" class="result-box result-recycle"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>E-Waste Smart Solutions</strong> | Capstone Project (Team Code: 403203) — WE Red Sea Applied Technology School</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

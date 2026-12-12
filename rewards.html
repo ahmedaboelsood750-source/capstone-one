@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Points Dashboard | E-Waste Smart Solutions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">♻️ E-Waste <span>Smart Solutions</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map & Pickup</a></li>
+        <li><a href="rewards.html" class="active">Eco Points</a></li>
+        <li><a href="learn.html">Learn & Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="points-badge">🌱 <span class="user-points">150</span> Eco Points</div>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom: 1.5rem; color: var(--dark-blue);">🏆 Eco Points & Environmental Impact Dashboard</h1>
+
+    <!-- Stats Row -->
+    <div class="grid-3" style="margin-bottom: 2rem;">
+      <div class="card" style="text-align: center;">
+        <h3 style="color: var(--text-muted);">Available Eco Points</h3>
+        <p style="font-size: 2.5rem; font-weight: 800; color: var(--primary-green);"><span class="user-points">150</span> pts</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">+50 pts per recycled device</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <h3 style="color: var(--text-muted);">CO₂ Emissions Prevented</h3>
+        <p style="font-size: 2.5rem; font-weight: 800; color: var(--primary-blue);"><span id="co2Saved">18.5</span> kg</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Toxic heavy metals safely diverted</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <h3 style="color: var(--text-muted);">Devices Processed</h3>
+        <p style="font-size: 2.5rem; font-weight: 800; color: var(--dark-green);"><span id="devicesCount">3</span></p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Repaired, reused, or recycled</p>
+      </div>
+    </div>
+
+    <!-- Request Tracking & Rewards Redemption -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>📦 Collection Request Tracking</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Track your scheduled drop-offs and pickup requests in real time.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Center / Mode</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <!-- Populated dynamically by script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>🎁 Redeem Eco Points</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.2rem;">Exchange your earned Eco Points for discounts at partner repair shops and eco-stores.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="border: 1px solid var(--border-color); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <strong>20% Off Screen/Battery Repair</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Valid at SmartFix Center (100 Points)</p>
+            </div>
+            <button class="btn btn-primary" onclick="redeemReward(100, '20% Repair Discount')">Redeem</button>
+          </div>
+
+          <div style="border: 1px solid var(--border-color); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <strong>Eco-Friendly Braided USB Cable</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Recycled materials accessory (150 Points)</p>
+            </div>
+            <button class="btn btn-primary" onclick="redeemReward(150, 'Eco Braided USB Cable')">Redeem</button>
+          </div>
+        </div>
+        <div id="redeemMessage" class="result-box result-recycle"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>E-Waste Smart Solutions</strong> | Capstone Project (Team Code: 403203) — WE Red Sea Applied Technology School</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

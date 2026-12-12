@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Waste Smart Solutions | Home & Smart Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">♻️ E-Waste <span>Smart Solutions</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="map.html">Map & Pickup</a></li>
+        <li><a href="rewards.html">Eco Points</a></li>
+        <li><a href="learn.html">Learn & Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="points-badge">🌱 <span class="user-points">150</span> Eco Points</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Turn Old Electronics Into a Cleaner Future</h1>
+        <p>Don't let old phones, batteries, and cables pile up in drawers. Use our Smart E-Waste Guide to decide whether to repair, reuse, or safely recycle—while keeping your personal data 100% secure.</p>
+        <a href="#smart-guide" class="btn btn-primary">Diagnose Your Device</a>
+        <a href="map.html" class="btn btn-secondary" style="margin-left: 10px;">Find Drop-Off Centers</a>
+      </div>
+      <div style="background: rgba(255,255,255,0.12); padding: 1.5rem; border-radius: 16px; min-width: 240px;">
+        <h3 style="margin-bottom: 0.8rem;">🌍 Quick Impact</h3>
+        <p style="margin-bottom: 0.4rem;">✅ <strong>12+</strong> Local Partners</p>
+        <p style="margin-bottom: 0.4rem;">✅ <strong>100%</strong> Data Wipe Guidance</p>
+        <p style="margin-bottom: 0;">✅ <strong>SDG 11, 12 & 13</strong> Aligned</p>
+      </div>
+    </section>
+
+    <section id="smart-guide" class="grid-2">
+      <div class="card">
+        <h2>🤖 Smart Disposal Guide</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.2rem;">Select your device type and condition to get an instant recommendation (Repair, Reuse, or Recycle).</p>
+        
+        <form id="guideForm">
+          <div class="form-group">
+            <label for="deviceType">Device Category</label>
+            <select id="deviceType" required>
+              <option value="">-- Choose Device --</option>
+              <option value="smartphone">Smartphone / Tablet</option>
+              <option value="laptop">Laptop / Desktop PC</option>
+              <option value="battery">Lithium Battery / Power Bank</option>
+              <option value="cables">Chargers, Cables & Accessories</option>
+              <option value="appliance">Small Home Appliance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="deviceCondition">Current Condition</label>
+            <select id="deviceCondition" required>
+              <option value="">-- Choose Condition --</option>
+              <option value="working">Working (Old / Unused)</option>
+              <option value="minor_issue">Minor Issue (Cracked screen / Weak battery)</option>
+              <option value="dead">Completely Dead / Water Damaged / Swollen</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Analyze Device</button>
+        </form>
+
+        <div id="guideResult" class="result-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ How It Works</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem;">
+          <div>
+            <h3>1. Smart Diagnosis</h3>
+            <p style="color: var(--text-muted);">Check if your device can be repaired/reused or needs certified hazardous recycling.</p>
+          </div>
+          <div>
+            <h3>2. Wipe Personal Data</h3>
+            <p style="color: var(--text-muted);">Follow our security checklist to erase photos, accounts, and files before handing over.</p>
+          </div>
+          <div>
+            <h3>3. Drop-Off or Schedule Pickup</h3>
+            <p style="color: var(--text-muted);">Locate the nearest collection point on our interactive map and book a handover.</p>
+          </div>
+          <div>
+            <h3>4. Earn Eco Points</h3>
+            <p style="color: var(--text-muted);">Track your request status and earn reward points redeemable with local partners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>E-Waste Smart Solutions</strong> | Capstone Project (Team Code: 403203) — WE Red Sea Applied Technology School</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
